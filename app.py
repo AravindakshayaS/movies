@@ -13,3 +13,10 @@ new_df = new_df.drop(columns =['genre' , 'overview'])
 print(new_df.head())
 
 from sklearn.feature_extraction.text import CountVectorizer
+cv = CountVectorizer(max_features = 10000 , stop_words='english')
+print(cv )
+vec = cv.fit_transform(new_df['tags'].values.astype('U')).toarray()
+print(vec)
+print(vec.shape)
+from sklearn.metrics.pairwise import cosine_similarity
+sim = cosine_similarity(vec)
