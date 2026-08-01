@@ -20,3 +20,8 @@ print(vec)
 print(vec.shape)
 from sklearn.metrics.pairwise import cosine_similarity
 sim = cosine_similarity(vec)
+print(sim)
+new_df[new_df['title'] == 'The Shawshank Redemption']
+print(new_df)  
+dist = sorted(list(enumerate(sim[0])),reverse = True,key = lambda vec:vec[1])
+print(dist)   
