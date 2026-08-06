@@ -25,3 +25,8 @@ new_df[new_df['title'] == 'The Shawshank Redemption']
 print(new_df)  
 dist = sorted(list(enumerate(sim[0])),reverse = True,key = lambda vec:vec[1])
 print(dist)   
+for i in dist[0:5]:
+    print(new_df.iloc[i[0]].title)
+def recommend(movies):
+    index = new_df[new_df['title'] == movies].index[0]
+
