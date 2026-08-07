@@ -29,4 +29,9 @@ for i in dist[0:5]:
     print(new_df.iloc[i[0]].title)
 def recommend(movies):
     index = new_df[new_df['title'] == movies].index[0]
+    distance = sorted(list(enumerate(sim[index])),reverse = True,key = lambda vec:vec[1])
+    for i in distance[0:5]:
+        print(new_df.iloc[i[0]].title)
 
+recommend("Iron Man")
+print(recommend)
